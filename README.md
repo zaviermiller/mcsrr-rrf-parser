@@ -227,6 +227,20 @@ update `docs/FORMAT.md`.
 
 See [datagen/README.md](datagen/README.md) for details, including how to regenerate `data/mc_1_16_1.json`.
 
+### Automatic updates
+
+The [`mcsr-mod-update`](.github/workflows/mcsr-mod-update.md) [agentic workflow](https://github.github.com/gh-aw/) runs
+these steps for you once a day (or on demand from the Actions tab). It checks Modrinth for a stable MCSR Ranked release
+newer than the `modVersion` in `data/mcsrranked.json`. If there is one and no pull request for it is open, the workflow
+downloads the jar, verifies its SHA-512 and regenerates the JSON. A Copilot agent then updates the parser, tests, docs,
+changelog and package version, and opens a draft pull request. If it can't get every check passing, it opens an issue
+instead. The workflow never merges or publishes.
+
+It needs a `COPILOT_GITHUB_TOKEN` Actions secret: a fine-grained personal access token with the **Copilot Requests**
+permission (`gh aw secrets bootstrap` walks you through it). The repository's Actions settings must also allow
+GitHub Actions to create pull requests. After editing the `.md` file, run `gh aw compile` to
+regenerate `mcsr-mod-update.lock.yml`.
+
 ## Development
 
 You need Node.js **22.18 or newer**, because the tests and tools run the TypeScript sources directly through Node's
